@@ -22,10 +22,10 @@ int parseInput(Lexer *lexer, File *files)
         return (freeLexer(lexer), TODO("lexer cleaning failed\n"));
     for (Token *it = lexer->tokens; it; it = it->next)
     {
-        if (it->type == UNDEFINED) return (freeLexer(&lexer), TODO("wtf"));
+        if (it->type == UNDEFINED) return (freeLexer(lexer), TODO("wtf"));
     }
     if (!processTokens(lexer))
-        return (freeLexer(&lexer), TODO("token processing failed\n"));
-    freeLexer(&lexer);
+        return (freeLexer(lexer), TODO("token processing failed\n"));
+    freeLexer(lexer);
     return (1);
 }

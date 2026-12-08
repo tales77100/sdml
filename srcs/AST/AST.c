@@ -1,6 +1,6 @@
 #include "sdmllang.h"
 
-int createAST(Parser *parser, AST *ast)
+int createAST(Lexer *parser, AST *ast)
 {
     (void)parser;
     (void)ast;

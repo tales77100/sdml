@@ -155,9 +155,16 @@ int initLexer(Lexer *lexer, File *files)
         size_t line = 1;
         size_t collumn = 1;
         size_t trueIndex = 0;
-        for (size_t i = 0; i < file->size; i++)
+        size_t i = 0;
+        while (i < file->size)
         {
             char c = file->content[i];
+            if (c == '\\' && file->content[i + 1] && file->content[i + 1] == '\\')
+            {
+                while (file->content[i] && file->content[i] != '\n')
+                    i++;
+                continue ;
+            }
             if (!addToken(lexer, line, collumn, getTypeFromChar(c)))
                 return (0);
             // printf("'%c' -> '%s' -> %d\n", c, typeToText(getTypeFromChar(c)), (int)c);
@@ -171,7 +178,9 @@ int initLexer(Lexer *lexer, File *files)
             }
             else
                 collumn++;
+            i++;
         }
+        
     }
     return (1);
 }
